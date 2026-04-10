@@ -4,7 +4,7 @@
         <h2 class="font-manrope text-xl font-extrabold text-[#0053db] dark:text-blue-500">The Executive</h2>
         <div class="relative hidden lg:block">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
-            <input class="bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-1.5 pl-10 pr-4 text-sm font-body outline-none w-64" placeholder="Quick search..." type="text"/>
+            <input class="bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-1.5 pl-10 pr-4 text-sm font-body outline-none w-64" placeholder="<?php echo lang('global_quick_search'); ?>" type="text"/>
         </div>
     </div>
     <div class="flex items-center gap-4">
@@ -25,8 +25,8 @@
         <div class="h-8 w-px bg-surface-container-high mx-1"></div>
         <div class="flex items-center gap-3">
             <div class="text-right hidden sm:block">
-                <p class="font-manrope text-sm font-semibold tracking-tight text-[#2a3439] dark:text-slate-100">Administrator</p>
-                <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Superuser</p>
+                <p class="font-manrope text-sm font-semibold tracking-tight text-[#2a3439] dark:text-slate-100"><?php echo lang('global_administrator'); ?></p>
+                <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest"><?php echo lang('global_superuser'); ?></p>
             </div>
             <img alt="Administrator Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF-5zlTo-npUNnfzCUqR7phUoHvmH2YL9DPxYggsfFXImtZZWJMmNf_aJnDHIWmOoeSxL6kit6RZrjnB-SlA8oAoe-YsaiyONsEW2yYdKJkilpBFEpaw2UXvUs6ofJdt5ZottLgJ1qGaMAM1PCB63g1mppxqvoCd8IGTi9f89bgse62PoMkF_1BrTZLBn7Y6FO4Wz_JOa63YsUY1WrSnZtapCHr2ipeKyZ62XpJNA-InaMqBxu5Kd5hKk6qy49v94WrSh_OKB3DSSZ"/>
         </div>

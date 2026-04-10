@@ -23,3 +23,17 @@ $lang['dashboard_deploy_all'] = 'Deploy Semua';
 $lang['dashboard_reports'] = 'Laporan';
 $lang['dashboard_architecture_health'] = 'Kesehatan Arsitektur';
 $lang['dashboard_uptime_message'] = 'Waktu aktif (uptime) 99.98% di semua node.';
+
+// Sidebar
+$lang['global_digital_curator_mode'] = 'Mode Kurator Digital';
+$lang['global_nav_dashboard'] = 'Dasbor';
+$lang['global_nav_products'] = 'Produk';
+$lang['global_nav_subscription'] = 'Langganan';
+$lang['global_nav_settings'] = 'Pengaturan';
+$lang['global_system_admin'] = 'Admin Sistem';
+
+// Topbar
+$lang['global_quick_search'] = 'Pencarian cepat...';
+$lang['global_administrator'] = 'Administrator';
+$lang['global_superuser'] = 'Pengguna Super';
+

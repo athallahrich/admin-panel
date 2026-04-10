@@ -23,3 +23,17 @@ $lang['dashboard_deploy_all'] = 'Deploy All';
 $lang['dashboard_reports'] = 'Reports';
 $lang['dashboard_architecture_health'] = 'Architecture Health';
 $lang['dashboard_uptime_message'] = '99.98% Uptime across all nodes.';
+
+// Sidebar
+$lang['global_digital_curator_mode'] = 'Digital Curator Mode';
+$lang['global_nav_dashboard'] = 'Dashboard';
+$lang['global_nav_products'] = 'Products';
+$lang['global_nav_subscription'] = 'Subscription';
+$lang['global_nav_settings'] = 'Settings';
+$lang['global_system_admin'] = 'System Admin';
+
+// Topbar
+$lang['global_quick_search'] = 'Quick search...';
+$lang['global_administrator'] = 'Administrator';
+$lang['global_superuser'] = 'Superuser';
+

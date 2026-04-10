@@ -6,15 +6,6 @@ class Dashboard extends CI_Controller {
     public function __construct() {
         parent::__construct();
         $this->load->model('Dashboard_model');
-        $this->load->helper('url');
-        
-        // Cek bahasa dari session, default ke english
-        $siteLang = $this->session->userdata('site_lang');
-        if ($siteLang) {
-            $this->lang->load('dashboard', $siteLang);
-        } else {
-            $this->lang->load('dashboard', 'english');
-        }
     }
 
     public function index() {
