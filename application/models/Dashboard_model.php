@@ -4,8 +4,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Dashboard_model extends CI_Model {
 
     public function get_stats() {
+        $total_products = $this->db->count_all('products');
+        
         return [
-            'total_products' => 124,
+            'total_products' => $total_products,
             'products_growth' => '+12%',
             'subscription_status' => 'Active - Professional',
             'days_remaining' => 24,

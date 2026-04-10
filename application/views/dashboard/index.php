@@ -102,9 +102,13 @@
                         <span class="material-symbols-outlined text-primary mb-2">add_box</span>
                         <span class="text-xs font-bold text-on-surface group-hover:text-primary"><?php echo lang('dashboard_new_page'); ?></span>
                     </button>
-                    <button class="flex flex-col items-center justify-center p-4 rounded-2xl bg-surface-container-low hover:bg-primary-container transition-all group border-none">
-                        <span class="material-symbols-outlined text-primary mb-2">auto_awesome</span>
-                        <span class="text-xs font-bold text-on-surface group-hover:text-primary"><?php echo lang('dashboard_ai_rewrite'); ?></span>
+                    <button class="flex flex-col items-center justify-center p-4 rounded-2xl bg-surface-container-low group border-none relative opacity-60 cursor-not-allowed">
+                        <div class="absolute top-2 right-2 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
+                            <span class="text-[8px] font-black text-amber-600 uppercase tracking-tighter">In Dev</span>
+                        </div>
+                        <span class="material-symbols-outlined text-outline-variant mb-2">auto_awesome</span>
+                        <span class="text-xs font-bold text-outline-variant"><?php echo lang('dashboard_ai_rewrite'); ?></span>
                     </button>
                     <button class="flex flex-col items-center justify-center p-4 rounded-2xl bg-surface-container-low hover:bg-primary-container transition-all group border-none">
                         <span class="material-symbols-outlined text-primary mb-2">publish</span>

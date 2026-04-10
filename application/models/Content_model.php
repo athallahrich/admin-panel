@@ -4,18 +4,33 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Content_model extends CI_Model {
 
     public function get_hero_content() {
+        $settings = $this->db->get('settings')->result_array();
+        $data = [];
+        foreach ($settings as $setting) {
+            $data[$setting['key']] = $setting['value'];
+        }
+        
+        // Default values if empty
         return [
-            'title' => 'Modern Solutions for The Digital Executive',
-            'subtitle' => 'Architecting seamless digital ecosystems through precision engineering and editorial design standards. Join the next generation of creators.',
-            'cta_label' => 'Get Started Now',
-            'cta_link' => 'https://lander.admin/onboarding',
-            'email' => 'curator@executive.digital',
-            'phone' => '+1 (555) 0123-CURATE',
-            'address' => '1200 Architecture Ave, Floor 14, Design District, NY',
-            'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuB2ZVjepqHq6K45affhCZT-IzjbNEnLRqofHQmTdgdAFvJK08-Ld54bh5xpkpcdJDdn_OrwSZ8Zfl0QKDWUWKa7Q2VcHCQmjCgpdVeZP_myhhuWmIvQhmifgpaU_6HRdeHgNGvpL7pioyYTMt4lx3IOqGEwz-0cQA2Y4Dgphb0LPtkU8kEd17hUNaem_i1NwAaTRYyDSmXEnOLuAAhIbAEZ0tgPGsLPlkPdoRPvhb2rPBALGsSYLmfmcqOJfa86ULaP38c2FiueMMUT',
-            'readiness_score' => 84,
-            'search_indexing' => true,
-            'social_cards' => false
+            'title' => isset($data['hero_title']) ? $data['hero_title'] : '',
+            'subtitle' => isset($data['hero_subtitle']) ? $data['hero_subtitle'] : '',
+            'cta_label' => isset($data['cta_label']) ? $data['cta_label'] : '',
+            'cta_link' => isset($data['cta_link']) ? $data['cta_link'] : '',
+            'email' => isset($data['email']) ? $data['email'] : '',
+            'phone' => isset($data['phone']) ? $data['phone'] : '',
+            'address' => isset($data['address']) ? $data['address'] : '',
+            'hero_image' => isset($data['hero_image']) ? $data['hero_image'] : '',
+            'readiness_score' => isset($data['readiness_score']) ? $data['readiness_score'] : 0,
+            'search_indexing' => isset($data['search_indexing']) ? (bool)$data['search_indexing'] : true,
+            'social_cards' => isset($data['social_cards']) ? (bool)$data['social_cards'] : false
         ];
+    }
+
+    public function update_settings($data) {
+        foreach ($data as $key => $value) {
+            $this->db->where('key', $key);
+            $this->db->update('settings', ['value' => $value]);
+        }
+        return true;
     }
 }

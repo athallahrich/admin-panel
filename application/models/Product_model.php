@@ -3,60 +3,153 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Product_model extends CI_Model {
 
-    public function get_organizations() {
-        return [
-            [
-                'id' => 1,
-                'name' => 'Marcus Vance',
-                'email' => 'marcus@soniclabs.io',
-                'avatar' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuC1gDdp3omLOE5wETy5jxccfs6B-wE3s8H3f5eOIG_3UjDF0MO96bXXOxr4-hdY3DzMDNQd8uvHc8RRHOGAnShieoAhr4xrNOpkAi-ZMk3nfuj-QS_oR_NG5Dc5LgqgYElxpCeXBj2LVzvFD96jdmLtJmLK7WkabkNnvoN_iyo75XL5jRgMlziJItM9m1ObDtf5GumA0CcDoo7REX32ZoN6I3QMzpWAicsJJhyVh-waAGV_ju6JdWyoeM6YpPh_20MljXUUm1fV7idx',
-                'shop_name' => 'Sonic Labs',
-                'link' => 'lander.admin/sonic-labs',
-                'expanded' => false
-            ],
-            [
-                'id' => 2,
-                'name' => 'Elara Sterling',
-                'email' => 'e.sterling@aether.co',
-                'avatar' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuAbo_ycli3Go2UQz_iTcvJiu2zSNk6uFUrx6orUMyWEFeJDvZQegIIruX3kvMrBQFcuy1811TZqRElEAPRkfzMxS9PIe-yqWAf2rjByOpimKLvmwsSUEdrunrguaq683Du4_wRI48nuteH8oqdMFw1pTtJMg_ZC2jWru0jTT-QrIL0qDR3DEeyEg9FGB4zcaf8_X7ekjXkllKNJcRySJ1Sw8V_OlvR94hHrQcepEdtTlqolkPqUzkxFNvLDkOqqjYMLyfMyoxoTuLOD',
-                'shop_name' => 'Aether Gear',
-                'link' => 'lander.admin/aether',
-                'expanded' => true,
-                'products' => [
-                    ['name' => 'Aether X1 Drone', 'sku' => 'AE-X1-004', 'category' => 'Robotics', 'price' => 1299.00, 'status' => 'Active', 'status_class' => 'bg-green-100 text-green-700'],
-                    ['name' => 'Thermal Scanner S4', 'sku' => 'AE-TH-442', 'category' => 'Optics', 'price' => 450.00, 'status' => 'Active', 'status_class' => 'bg-green-100 text-green-700'],
-                    ['name' => 'Signal Jammer Pro', 'sku' => 'AE-SJ-PRO', 'category' => 'Security', 'price' => 890.00, 'status' => 'Low Stock', 'status_class' => 'bg-amber-100 text-amber-700'],
-                ]
-            ],
-            [
-                'id' => 3,
-                'name' => 'Arthur Morgan',
-                'email' => 'arthur@outlaw.dev',
-                'avatar' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuAVG_MfM0nfPcAoFqmX06-xEG9EVR5MKiDnvRoyHBukC90qbJFoCTh7w6hn0Gd7Li7y1HVaNibNYl5VoAJnuwX9Gnk5pypN3GFQnGQJjVho6oIVPQlDsWcjq5Ejzbs4Jm0eVP0Ma7ce-oe7IqvAOLiQzzOodzaSBD9TOm5kpM85U7h5_O3ox49_3VYaEqnsWl8uB37V-rX0VmXTt0TjRZQqIjPlszDxbenX_MH650N3Um0k5Y7QWvUWD_hiGus1eFNtkghAItuXhpTE',
-                'shop_name' => 'Frontier Systems',
-                'link' => 'lander.admin/frontier',
-                'expanded' => false
-            ]
-        ];
+    public function get_organizations($search = null) {
+        $this->db->select('*');
+        $this->db->from('organizations');
+        if ($search) {
+            $this->db->group_start();
+            $this->db->like('name', $search);
+            $this->db->or_like('shop_name', $search);
+            $this->db->or_like('email', $search);
+            $this->db->group_end();
+        }
+        $query = $this->db->get();
+        $organizations = $query->result_array();
+
+        foreach($organizations as &$org) {
+            $org['expanded'] = false;
+            $this->db->select('*');
+            $this->db->from('products');
+            $this->db->where('org_id', $org['id']);
+            $product_query = $this->db->get();
+            $org['products'] = $product_query->result_array();
+        }
+
+        return $organizations;
+    }
+
+    public function get_organization($id) {
+        return $this->db->get_where('organizations', ['id' => $id])->row_array();
+    }
+
+    public function insert_organization($data) {
+        return $this->db->insert('organizations', $data);
+    }
+
+    public function update_organization($id, $data) {
+        $this->db->where('id', $id);
+        return $this->db->update('organizations', $data);
+    }
+
+    public function delete_organization($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('organizations');
+    }
+
+    // Master Data: Categories
+    public function get_org_categories($org_id) {
+        $this->db->where('org_id', $org_id);
+        return $this->db->get('org_categories')->result_array();
+    }
+
+    public function insert_category($data) {
+        return $this->db->insert('org_categories', $data);
+    }
+
+    public function delete_category($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('org_categories');
+    }
+
+    // API Endpoints
+    public function get_org_endpoints($org_id) {
+        $this->db->where('org_id', $org_id);
+        return $this->db->get('org_endpoints')->result_array();
+    }
+
+    public function get_endpoint($id) {
+        return $this->db->get_where('org_endpoints', ['id' => $id])->row_array();
+    }
+
+    public function insert_endpoint($data) {
+        return $this->db->insert('org_endpoints', $data);
+    }
+
+    public function update_endpoint($id, $data) {
+        $this->db->where('id', $id);
+        return $this->db->update('org_endpoints', $data);
+    }
+
+    public function delete_endpoint($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('org_endpoints');
+    }
+
+    // Product methods
+    public function get_products_by_org($org_id) {
+        return $this->db->get_where('products', ['org_id' => $org_id])->result_array();
     }
 
     public function get_product_details($id) {
-        return [
-            'id' => $id,
-            'title' => 'Enterprise Workstation Pro-15',
-            'description' => 'The Pro-15 offers unmatched performance for engineering and architectural workflows. Featuring a liquid-cooled chassis and the latest computational hardware.',
-            'category' => 'Hardware & Computing',
-            'brand' => 'Executive Tech',
-            'base_price' => 2499.00,
-            'discount_price' => 2199.00,
-            'stock' => 42,
-            'status' => 'Active',
-            'visibility' => true,
-            'main_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuD8FJb_JnzADUv9wCd6-yVqgfRBDvfTUV6xo1OYPtcsTKNmZlockgLAS35qiiFRU2Yb2-WQluwnJafl4yFJN6g-t4KtBNnCreOgEAd0ivW4RuoeKM4P_PdnW9EMsvFoXv4rUCpCYkvG3LbeMxCTELwSONb_ql90nm3OdS-vEOH5eRng5Z2yqBKkt-Op4MIGzd0pxmoPUYaAqlcUQPa4kRkI4eLvGa22RZr0a-VO7aWY4DaDra7QBAnCo-Xdse-Gx74DwYY73ByPRtyz',
-            'thumbnails' => [
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuDulvSke90Io0VeUlH_PGjapW0PaGcxBn_H49t4zfsK5RFHungGze0Q4l-MP_TkAKoByliVIlFdhYTWNRTY4ExWDxXagG1A-Oov1aizCx1-KAzw0zGfeqnqDpGXvSn8xyosu530pT5OA3SNo8TLlY2HPufzaIuDx3xjhhZ4x3CqUbjtAExMo6wNJyD1dIAsiNweCMQA2zE-MUPSy_Hs-I-TS_UcLsmhSwLN2ChpX0zArnyK0ykkOVf_BEE2P_1NT5EbsxM1O1oQyk20',
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuBN8_vnxffY4zV6RSpgvCTT4dsgsGW9ObkdlpbfdGCbhz4U1ickHIdrtXjUklHtq2jzn1se1uqYcsnXOfBpYDvDMcI-K1Pii2K0fJTGEW2cyvQsA-lAdyLVoJkEuB83ifZ9iBOS4sj50cmdO6plN1FJwlQiehC_UuQF0zo-Oq3ppg_mScebc9WLKB1SqS5McUjSD4S3J82pitTPzqi9oRr2GvWtoBvcy75hSwk8cSvWdRoTj6hYXmzH5j_5Lcc8IdRqQiNK9LmAJoFg'
-            ]
-        ];
+        $this->db->select('*');
+        $this->db->from('products');
+        $this->db->where('id', $id);
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+    public function insert_product($data) {
+        return $this->db->insert('products', $data);
+    }
+
+    public function update_product($id, $data) {
+        $this->db->where('id', $id);
+        return $this->db->update('products', $data);
+    }
+
+    public function delete_product($id) {
+        $this->db->where('id', $id);
+        return $this->db->delete('products');
+    }
+
+    // Slug-based org lookup
+    public function find_org_by_slug($slug) {
+        $orgs = $this->db->get('organizations')->result_array();
+        foreach ($orgs as $org) {
+            $config = json_decode($org['app_config'], true) ?: [];
+            if (isset($config['api_base_slug']) && $config['api_base_slug'] === $slug) {
+                return $org;
+            }
+        }
+        return null;
+    }
+
+    // Paginated queries
+    public function get_products_paginated($org_id, $page = 1, $per_page = 10) {
+        $offset = ($page - 1) * $per_page;
+        $this->db->where('org_id', $org_id);
+        $this->db->limit($per_page, $offset);
+        return $this->db->get('products')->result_array();
+    }
+
+    public function count_products_by_org($org_id) {
+        $this->db->where('org_id', $org_id);
+        return $this->db->count_all_results('products');
+    }
+
+    public function get_categories_paginated($org_id, $page = 1, $per_page = 10) {
+        $offset = ($page - 1) * $per_page;
+        $this->db->where('org_id', $org_id);
+        $this->db->limit($per_page, $offset);
+        return $this->db->get('org_categories')->result_array();
+    }
+
+    public function count_categories_by_org($org_id) {
+        $this->db->where('org_id', $org_id);
+        return $this->db->count_all_results('org_categories');
+    }
+
+    public function get_category($id) {
+        return $this->db->get_where('org_categories', ['id' => $id])->row_array();
     }
 }

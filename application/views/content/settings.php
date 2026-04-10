@@ -1,5 +1,12 @@
 <!-- Main Content Area -->
+<form action="<?php echo base_url('content/save_settings'); ?>" method="POST">
 <div class="flex-1 p-8 lg:p-12 max-w-7xl w-full mx-auto">
+    <?php if($this->session->flashdata('success')): ?>
+    <div class="mb-6 p-4 bg-green-100 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
+        <span class="material-symbols-outlined">check_circle</span>
+        <p class="text-sm font-bold"><?php echo $this->session->flashdata('success'); ?></p>
+    </div>
+    <?php endif; ?>
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
         <div>
             <nav class="flex items-center gap-2 text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">
@@ -13,7 +20,7 @@
                 <span class="material-symbols-outlined">visibility</span>
                 <?php echo lang('set_btn_preview'); ?>
             </button>
-            <button class="flex-1 md:flex-none px-8 py-3 bg-primary text-on-primary rounded-xl font-manrope font-bold hover:bg-primary-dim transition-all shadow-lg shadow-primary/20">
+            <button type="submit" class="flex-1 md:flex-none px-8 py-3 bg-primary text-on-primary rounded-xl font-manrope font-bold hover:bg-primary-dim transition-all shadow-lg shadow-primary/20">
                 <?php echo lang('set_btn_save'); ?>
             </button>
         </div>
@@ -35,26 +42,26 @@
                     <!-- Hero Title -->
                     <div class="group">
                         <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_hero_title'); ?></label>
-                        <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-xl font-manrope font-extrabold text-on-surface outline-none placeholder:text-outline-variant" type="text" value="<?php echo $hero['title']; ?>"/>
+                        <input name="hero_title" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-xl font-manrope font-extrabold text-on-surface outline-none placeholder:text-outline-variant" type="text" value="<?php echo $hero['title']; ?>"/>
                         <p class="text-xs text-outline mt-2 italic"><?php echo lang('set_hero_title_hint'); ?></p>
                     </div>
                     <!-- Hero Subtitle -->
                     <div class="group">
                         <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_hero_subcaption'); ?></label>
-                        <textarea class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface-variant outline-none resize-none" rows="3"><?php echo $hero['subtitle']; ?></textarea>
+                        <textarea name="hero_subtitle" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface-variant outline-none resize-none" rows="3"><?php echo $hero['subtitle']; ?></textarea>
                     </div>
                     <!-- CTA Config -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_primary_cta'); ?></label>
                             <div class="relative">
-                                <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 pl-2 pr-10 font-manrope font-bold text-on-surface outline-none" type="text" value="<?php echo $hero['cta_label']; ?>"/>
+                                <input name="cta_label" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 pl-2 pr-10 font-manrope font-bold text-on-surface outline-none" type="text" value="<?php echo $hero['cta_label']; ?>"/>
                                 <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline">smart_button</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_dest_link'); ?></label>
-                            <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-sm font-body text-primary outline-none" type="text" value="<?php echo $hero['cta_link']; ?>"/>
+                            <input name="cta_link" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-sm font-body text-primary outline-none" type="text" value="<?php echo $hero['cta_link']; ?>"/>
                         </div>
                     </div>
                 </div>
@@ -73,15 +80,15 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
                     <div class="space-y-2">
                         <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Business Email</label>
-                        <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="email" value="<?php echo $hero['email']; ?>"/>
+                        <input name="email" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="email" value="<?php echo $hero['email']; ?>"/>
                     </div>
                     <div class="space-y-2">
                         <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Support Line</label>
-                        <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="text" value="<?php echo $hero['phone']; ?>"/>
+                        <input name="phone" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="text" value="<?php echo $hero['phone']; ?>"/>
                     </div>
                     <div class="space-y-2 md:col-span-2">
                         <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Physical HQ Address</label>
-                        <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="text" value="<?php echo $hero['address']; ?>"/>
+                        <input name="address" class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface outline-none" type="text" value="<?php echo $hero['address']; ?>"/>
                     </div>
                 </div>
             </div>
@@ -155,3 +162,4 @@
         </aside>
     </div>
 </div>
+</form>
