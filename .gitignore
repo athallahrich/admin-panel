@@ -1,0 +1,11 @@
+/vendor/
+/system/
+/user_guide/
+/application/cache/*
+/application/logs/*
+!/application/cache/index.html
+!/application/logs/index.html
+/out_*.html
+/server.log
+/test_routes.php
+/out.txt
