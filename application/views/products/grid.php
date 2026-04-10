@@ -2,32 +2,32 @@
     <!-- Header Section -->
     <div class="mb-10 flex justify-between items-end">
         <div>
-            <h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">Product Tree Architecture</h1>
-            <p class="font-body text-sm text-on-surface-variant mt-2">Manage hierarchical merchant inventories and store distribution.</p>
+            <h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface"><?php echo lang('prod_title'); ?></h1>
+            <p class="font-body text-sm text-on-surface-variant mt-2"><?php echo lang('prod_subtitle'); ?></p>
         </div>
         <div class="flex gap-3">
             <button class="px-4 py-2 rounded-xl bg-secondary-container text-on-secondary-container font-medium text-sm flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">filter_list</span>
-                Filters
+                <?php echo lang('prod_btn_filters'); ?>
             </button>
             <button class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface-variant font-medium text-sm flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">download</span>
-                Export Grid
+                <?php echo lang('prod_btn_export_grid'); ?>
             </button>
         </div>
     </div>
     <!-- Bento Stats Grid (Editorial Highlights) -->
     <div class="grid grid-cols-4 gap-6 mb-10">
         <div class="col-span-1 bg-surface-container-low p-6 rounded-xl">
-            <p class="font-label text-xs font-semibold text-outline uppercase tracking-wider mb-2">Total Managed</p>
+            <p class="font-label text-xs font-semibold text-outline uppercase tracking-wider mb-2"><?php echo lang('prod_total_managed'); ?></p>
             <p class="font-headline text-4xl font-extrabold text-primary">1,284</p>
             <p class="text-[10px] text-on-surface-variant mt-2 flex items-center gap-1">
                 <span class="material-symbols-outlined text-xs text-green-600">trending_up</span>
-                +12% from last month
+                +12% <?php echo lang('prod_from_last_month'); ?>
             </p>
         </div>
         <div class="col-span-1 bg-surface-container-low p-6 rounded-xl">
-            <p class="font-label text-xs font-semibold text-outline uppercase tracking-wider mb-2">Active Stores</p>
+            <p class="font-label text-xs font-semibold text-outline uppercase tracking-wider mb-2"><?php echo lang('prod_active_stores'); ?></p>
             <p class="font-headline text-4xl font-extrabold text-primary">42</p>
             <div class="mt-3 flex -space-x-2">
                 <div class="w-6 h-6 rounded-full border-2 border-surface bg-slate-300"></div>
@@ -37,9 +37,9 @@
         </div>
         <div class="col-span-2 bg-primary-container p-6 rounded-xl flex items-center justify-between">
             <div>
-                <p class="font-label text-xs font-semibold text-on-primary-container uppercase tracking-wider mb-2">System Health</p>
-                <p class="font-headline text-2xl font-bold text-on-primary-container">Architectural Status: Optimal</p>
-                <p class="text-sm text-on-primary-container/80 mt-1">Global latency is within 40ms threshold.</p>
+                <p class="font-label text-xs font-semibold text-on-primary-container uppercase tracking-wider mb-2"><?php echo lang('prod_system_health'); ?></p>
+                <p class="font-headline text-2xl font-bold text-on-primary-container"><?php echo lang('prod_arch_status'); ?></p>
+                <p class="text-sm text-on-primary-container/80 mt-1"><?php echo lang('prod_latency_msg'); ?></p>
             </div>
             <span class="material-symbols-outlined text-5xl text-on-primary-container/20">hub</span>
         </div>
@@ -48,9 +48,9 @@
     <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0px_12px_32px_rgba(42,52,57,0.06)]">
         <!-- Table Header -->
         <div class="grid grid-cols-12 bg-surface-container-highest px-8 py-4">
-            <div class="col-span-4 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest">User / Organization</div>
-            <div class="col-span-3 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest">Shop Name</div>
-            <div class="col-span-4 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest">Store Link</div>
+            <div class="col-span-4 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest"><?php echo lang('prod_th_user'); ?></div>
+            <div class="col-span-3 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest"><?php echo lang('prod_th_shop'); ?></div>
+            <div class="col-span-4 font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest"><?php echo lang('prod_th_link'); ?></div>
             <div class="col-span-1"></div>
         </div>
         
@@ -88,11 +88,11 @@
                         <table class="w-full text-left">
                             <thead class="bg-surface-container-low">
                                 <tr>
-                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest">Product Name</th>
-                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest">SKU</th>
-                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest">Category</th>
-                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest">Price</th>
-                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest">Status</th>
+                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest"><?php echo lang('prod_th_product'); ?></th>
+                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest"><?php echo lang('prod_th_sku'); ?></th>
+                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest"><?php echo lang('prod_th_category'); ?></th>
+                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest"><?php echo lang('prod_th_price'); ?></th>
+                                    <th class="px-6 py-3 font-label text-[10px] font-bold text-outline uppercase tracking-widest"><?php echo lang('prod_th_status'); ?></th>
                                 </tr>
                             </thead>
                             <tbody class="font-body text-sm">

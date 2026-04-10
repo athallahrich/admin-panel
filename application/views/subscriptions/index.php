@@ -2,17 +2,17 @@
     <!-- Header Section -->
     <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-            <h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Active Subscriptions</h1>
-            <p class="text-on-surface-variant font-body">Manage architectural licenses and provisioned server endpoints.</p>
+            <h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2"><?php echo lang('subs_title'); ?></h1>
+            <p class="text-on-surface-variant font-body"><?php echo lang('subs_subtitle'); ?></p>
         </div>
         <div class="flex items-center gap-3">
             <button class="bg-surface-container-high text-on-surface font-bold px-4 py-2.5 rounded-full hover:bg-surface-dim transition-all text-sm flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px]">file_download</span>
-                Export CSV
+                <?php echo lang('btn_export_csv'); ?>
             </button>
             <button class="bg-primary text-on-primary font-bold px-6 py-2.5 rounded-full hover:bg-primary-dim transition-all shadow-md text-sm flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px]">add</span>
-                New Subscription
+                <?php echo lang('btn_new_subscription'); ?>
             </button>
         </div>
     </div>
@@ -20,18 +20,18 @@
     <div class="bg-surface-container-low rounded-t-3xl p-6 border-b border-outline-variant/20 flex flex-col md:flex-row gap-4 items-center">
         <div class="relative w-full md:w-96">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-            <input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-lowest rounded-full border-none focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-outline-variant" placeholder="Search by user or server..." type="text"/>
+            <input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-lowest rounded-full border-none focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-outline-variant" placeholder="<?php echo lang('search_placeholder_user_server'); ?>" type="text"/>
         </div>
         <div class="flex items-center gap-2 w-full md:w-auto ml-auto">
             <div class="relative group">
                 <button class="px-4 py-2.5 bg-surface-container-lowest rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-2 hover:bg-white transition-all">
-                    Server: All Types
+                    <?php echo lang('filter_server_all'); ?>
                     <span class="material-symbols-outlined text-sm">expand_more</span>
                 </button>
             </div>
             <div class="relative group">
                 <button class="px-4 py-2.5 bg-surface-container-lowest rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-2 hover:bg-white transition-all">
-                    Duration: All
+                    <?php echo lang('filter_duration_all'); ?>
                     <span class="material-symbols-outlined text-sm">expand_more</span>
                 </button>
             </div>
@@ -46,11 +46,11 @@
             <table class="w-full text-left border-separate border-spacing-0">
                 <thead>
                     <tr class="bg-surface-container-low/30 border-b border-outline-variant/10">
-                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">User Identity</th>
-                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">License Period</th>
-                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Server Infrastructure</th>
-                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Endpoint URL</th>
-                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant"><?php echo lang('table_user_identity'); ?></th>
+                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant"><?php echo lang('table_license_period'); ?></th>
+                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant"><?php echo lang('table_server_infrastructure'); ?></th>
+                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant"><?php echo lang('table_endpoint_url'); ?></th>
+                        <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right"><?php echo lang('table_actions'); ?></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline-variant/5">
@@ -104,7 +104,7 @@
         </div>
         <!-- Pagination -->
         <div class="px-8 py-5 bg-surface-container-low/10 flex items-center justify-between border-t border-outline-variant/10">
-            <p class="text-xs font-medium text-on-surface-variant">Showing <span class="font-bold">1-3</span> of <span class="font-bold">42</span> subscriptions</p>
+            <p class="text-xs font-medium text-on-surface-variant"><?php echo lang('text_showing'); ?> <span class="font-bold">1-3</span> <?php echo lang('text_of'); ?> <span class="font-bold">42</span> <?php echo lang('text_subscriptions'); ?></p>
             <div class="flex items-center gap-2">
                 <button class="w-8 h-8 rounded-full border border-outline-variant/20 flex items-center justify-center hover:bg-surface-container-high transition-all">
                     <span class="material-symbols-outlined text-lg">chevron_left</span>
@@ -121,7 +121,7 @@
     <!-- Footer Policy Link -->
     <div class="mt-12 text-center">
         <p class="text-on-surface-variant text-xs font-medium">
-            Need custom licensing or specialized infrastructure? <a class="text-primary font-bold hover:underline" href="#">Contact our Solution Architects</a>
+            <?php echo lang('footer_need_custom'); ?> <a class="text-primary font-bold hover:underline" href="#"><?php echo lang('footer_contact_architects'); ?></a>
         </p>
     </div>
 </div>

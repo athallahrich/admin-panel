@@ -3,20 +3,18 @@
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
         <div>
             <nav class="flex items-center gap-2 text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">
-                <span class="hover:text-primary transition-colors cursor-pointer">Pages</span>
-                <span class="material-symbols-outlined text-xs">chevron_right</span>
-                <span class="text-primary">Landing Page Editor</span>
+                <span class="hover:text-primary transition-colors cursor-pointer"><?php echo lang('set_breadcrumb'); ?></span>
             </nav>
-            <h1 class="font-manrope text-4xl font-extrabold tracking-tight text-on-surface">Content Settings</h1>
-            <p class="font-body text-on-surface-variant mt-2 text-lg">Curate your brand's digital first impression through the hero experience.</p>
+            <h1 class="font-manrope text-4xl font-extrabold tracking-tight text-on-surface"><?php echo lang('set_title'); ?></h1>
+            <p class="font-body text-on-surface-variant mt-2 text-lg"><?php echo lang('set_subtitle'); ?></p>
         </div>
         <div class="flex items-center gap-4 w-full md:w-auto">
             <button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 bg-secondary-container text-on-secondary-container rounded-xl font-manrope font-bold hover:bg-secondary-fixed-dim transition-all shadow-sm">
                 <span class="material-symbols-outlined">visibility</span>
-                Preview Landing Page
+                <?php echo lang('set_btn_preview'); ?>
             </button>
             <button class="flex-1 md:flex-none px-8 py-3 bg-primary text-on-primary rounded-xl font-manrope font-bold hover:bg-primary-dim transition-all shadow-lg shadow-primary/20">
-                Save Changes
+                <?php echo lang('set_btn_save'); ?>
             </button>
         </div>
     </div>
@@ -29,33 +27,33 @@
                         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shutter_speed</span>
                     </div>
                     <div>
-                        <h3 class="font-manrope text-xl font-bold">Hero Section</h3>
-                        <p class="text-sm text-on-surface-variant">The focal point of your visitor journey.</p>
+                        <h3 class="font-manrope text-xl font-bold"><?php echo lang('set_section_hero'); ?></h3>
+                        <p class="text-sm text-on-surface-variant"><?php echo lang('set_section_hero_desc'); ?></p>
                     </div>
                 </div>
                 <div class="space-y-8">
                     <!-- Hero Title -->
                     <div class="group">
-                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Hero Headline Title</label>
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_hero_title'); ?></label>
                         <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-xl font-manrope font-extrabold text-on-surface outline-none placeholder:text-outline-variant" type="text" value="<?php echo $hero['title']; ?>"/>
-                        <p class="text-xs text-outline mt-2 italic">Character limit: 60/80 recommended for optimal readability.</p>
+                        <p class="text-xs text-outline mt-2 italic"><?php echo lang('set_hero_title_hint'); ?></p>
                     </div>
                     <!-- Hero Subtitle -->
                     <div class="group">
-                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Supporting Sub-caption</label>
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_hero_subcaption'); ?></label>
                         <textarea class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 font-body text-on-surface-variant outline-none resize-none" rows="3"><?php echo $hero['subtitle']; ?></textarea>
                     </div>
                     <!-- CTA Config -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Primary CTA Label</label>
+                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_primary_cta'); ?></label>
                             <div class="relative">
                                 <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 pl-2 pr-10 font-manrope font-bold text-on-surface outline-none" type="text" value="<?php echo $hero['cta_label']; ?>"/>
                                 <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline">smart_button</span>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Destination Link</label>
+                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3"><?php echo lang('set_dest_link'); ?></label>
                             <input class="w-full bg-transparent border-b-2 border-surface-container-high focus:border-primary transition-all duration-300 py-3 text-sm font-body text-primary outline-none" type="text" value="<?php echo $hero['cta_link']; ?>"/>
                         </div>
                     </div>
@@ -92,7 +90,7 @@
         <aside class="lg:col-span-5 flex flex-col gap-8">
             <!-- Visual Asset Control -->
             <div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-[0px_12px_32px_rgba(42,52,57,0.06)] overflow-hidden">
-                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-6">Hero Visual Asset</label>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-6"><?php echo lang('set_hero_visual'); ?></label>
                 <div class="relative group rounded-2xl overflow-hidden aspect-video bg-surface-container-high">
                     <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo $hero['hero_image']; ?>" alt="Hero Preview"/>
                     <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -102,7 +100,7 @@
                 </div>
                 <div class="mt-6 p-4 rounded-xl bg-primary-container/30 border border-primary-container flex items-start gap-3">
                     <span class="material-symbols-outlined text-primary text-xl">info</span>
-                    <p class="text-xs font-medium text-on-primary-container leading-relaxed">Images with high contrast and minimalist center-focus perform 40% better on this template layout.</p>
+                    <p class="text-xs font-medium text-on-primary-container leading-relaxed"><?php echo lang('set_hero_visual_hint'); ?></p>
                 </div>
             </div>
             <!-- Content Health Widget -->
