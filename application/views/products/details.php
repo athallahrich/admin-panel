@@ -173,9 +173,13 @@
                                     <tr class="hover:bg-surface-container-low/30 transition-colors group">
                                         <td class="px-8 py-5">
                                             <div class="flex items-center gap-3">
-                                                <div class="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary">
-                                                    <span class="material-symbols-outlined">package_2</span>
-                                                </div>
+                                                <?php if($prod['has_image']): ?>
+                                                    <img src="<?php echo base_url('products/image/'.$prod['id']); ?>" class="w-10 h-10 rounded-xl object-cover shadow-sm" alt="Produk">
+                                                <?php else: ?>
+                                                    <div class="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary">
+                                                        <span class="material-symbols-outlined">package_2</span>
+                                                    </div>
+                                                <?php endif; ?>
                                                 <div>
                                                     <p class="text-sm font-bold text-on-surface"><?php echo $prod['name']; ?></p>
                                                     <p class="text-[10px] text-outline uppercase font-semibold"><?php echo $prod['sku']; ?></p>
@@ -315,111 +319,308 @@
                         <?php endif; ?>
                     </div>
 
-                    <!-- GROUP: Menu Dashboard -->
-                    <div class="mt-8">
-                        <div class="flex items-center gap-3 mb-4 px-1">
-                            <div class="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary text-lg">view_quilt</span>
-                            </div>
-                            <div>
-                                <h4 class="text-sm font-black text-on-surface uppercase tracking-widest">Menu Dashboard</h4>
-                                <p class="text-[10px] text-outline">Endpoint untuk konten landing page</p>
-                            </div>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-5 shadow-sm">
-                                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                                    <div class="flex-1 min-w-0">
-                                        <code class="text-sm font-mono font-bold text-on-surface">/dashboard</code>
-                                        <p class="text-[10px] text-outline mt-1">Judul, pesan sambutan, dan konfigurasi menu.</p>
-                                    </div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <?php foreach(['GET'] as $m): $checked = in_array($m, $api_methods['dashboard'] ?? ['GET']); ?>
-                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer">
-                                            <input type="checkbox" name="api_methods_dashboard[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
-                                            <span class="text-[10px] font-black"><?php echo $m; ?></span>
-                                        </label>
-                                        <?php endforeach; ?>
-                                    </div>
-                                    <button type="button" onclick="testLocalAPI('/dashboard', 'GET')" class="px-4 py-2 bg-secondary text-on-secondary rounded-xl flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider hover:scale-105 active:scale-95 shadow-md whitespace-nowrap transition-all">
-                                        <span class="material-symbols-outlined text-sm">play_arrow</span> Test
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-5 shadow-sm">
-                                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                                    <div class="flex-1 min-w-0">
-                                        <code class="text-sm font-mono font-bold text-on-surface">/config</code>
-                                        <p class="text-[10px] text-outline mt-1">Visibilitas menu dan custom content.</p>
-                                    </div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <?php foreach(['GET'] as $m): $checked = in_array($m, $api_methods['config'] ?? ['GET']); ?>
-                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer">
-                                            <input type="checkbox" name="api_methods_config[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
-                                            <span class="text-[10px] font-black"><?php echo $m; ?></span>
-                                        </label>
-                                        <?php endforeach; ?>
-                                    </div>
-                                    <button type="button" onclick="testLocalAPI('/config', 'GET')" class="px-4 py-2 bg-secondary text-on-secondary rounded-xl flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider hover:scale-105 active:scale-95 shadow-md whitespace-nowrap transition-all">
-                                        <span class="material-symbols-outlined text-sm">play_arrow</span> Test
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <?php
+                    $endpoint_definitions = [
+                        'dashboard' => [
+                            'title' => 'Menu Dashboard',
+                            'desc' => 'Endpoint untuk konten landing page aplikasi user.',
+                            'icon' => 'view_quilt',
+                            'color' => 'primary',
+                            'path' => '/dashboard',
+                            'methods' => [
+                                'GET' => ['desc' => 'Mengambil judul, pesan sambutan, dan status menu dashboard.']
+                            ]
+                        ],
+                        'config' => [
+                            'title' => 'Konfigurasi Aplikasi',
+                            'desc' => 'Endpoint untuk pengaturan global dan visibilitas fitur.',
+                            'icon' => 'settings',
+                            'color' => 'amber',
+                            'path' => '/config',
+                            'methods' => [
+                                'GET' => ['desc' => 'Mengambil pengaturan menu aktif dan data custom content.']
+                            ]
+                        ]
+                    ];
+                    
+                    $swag_colors = [
+                        'GET'    => 'emerald',
+                        'POST'   => 'blue',
+                        'PUT'    => 'amber',
+                        'DELETE' => 'red'
+                    ];
+                    ?>
 
-                    <!-- GROUP: Menu Produk -->
+                    <?php foreach($endpoint_definitions as $key => $ed): ?>
                     <div class="mt-8">
                         <div class="flex items-center gap-3 mb-4 px-1">
-                            <div class="w-8 h-8 rounded-xl bg-blue-500/10 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-blue-600 text-lg">inventory_2</span>
+                            <div class="w-8 h-8 rounded-xl bg-<?php echo $ed['color']; ?>-500/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-<?php echo $ed['color']; ?>-600 text-lg"><?php echo $ed['icon']; ?></span>
                             </div>
                             <div>
-                                <h4 class="text-sm font-black text-on-surface uppercase tracking-widest">Menu Produk</h4>
-                                <p class="text-[10px] text-outline">Endpoint untuk manajemen katalog & kategori</p>
+                                <h4 class="text-sm font-black text-on-surface uppercase tracking-widest"><?php echo $ed['title']; ?></h4>
+                                <p class="text-[10px] text-outline font-medium"><?php echo $ed['desc']; ?></p>
                             </div>
                         </div>
+
                         <div class="space-y-3">
-                            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-5 shadow-sm">
-                                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                                    <div class="flex-1 min-w-0">
-                                        <code class="text-sm font-mono font-bold text-on-surface">/products</code>
-                                        <p class="text-[10px] text-outline mt-1">CRUD produk — daftar (paginasi), tambah, ubah, hapus.</p>
-                                    </div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <?php foreach(['GET','POST','PUT','DELETE'] as $m): $checked = in_array($m, $api_methods['products'] ?? ['GET']); ?>
-                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer hover:opacity-80 transition-opacity">
-                                            <input type="checkbox" name="api_methods_products[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
+                            <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 overflow-hidden shadow-sm">
+                                <div class="px-6 py-4 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-low/20">
+                                    <code class="text-sm font-mono font-black text-on-surface"><?php echo $ed['path']; ?></code>
+                                    <div class="flex items-center gap-2">
+                                        <?php foreach(['GET','POST','PUT','DELETE'] as $m): 
+                                            if(!isset($ed['methods'][$m])) continue;
+                                            $checked = in_array($m, $api_methods[$key] ?? ['GET']);
+                                        ?>
+                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer">
+                                            <input type="checkbox" name="api_methods_<?php echo $key; ?>[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
                                             <span class="text-[10px] font-black"><?php echo $m; ?></span>
                                         </label>
                                         <?php endforeach; ?>
                                     </div>
-                                    <button type="button" onclick="testLocalAPI('/products', 'GET')" class="px-4 py-2 bg-secondary text-on-secondary rounded-xl flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider hover:scale-105 active:scale-95 shadow-md whitespace-nowrap transition-all">
-                                        <span class="material-symbols-outlined text-sm">play_arrow</span> Test
-                                    </button>
                                 </div>
-                            </div>
-                            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-5 shadow-sm">
-                                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                                    <div class="flex-1 min-w-0">
-                                        <code class="text-sm font-mono font-bold text-on-surface">/categories</code>
-                                        <p class="text-[10px] text-outline mt-1">Manajemen kategori — daftar (paginasi), tambah, hapus.</p>
+
+                                <div class="divide-y divide-outline-variant/5">
+                                    <?php foreach($ed['methods'] as $m => $m_data): 
+                                        $c = $swag_colors[$m];
+                                        $active = in_array($m, $api_methods[$key] ?? ['GET']);
+                                    ?>
+                                    <div class="method-block group/method transition-all <?php echo !$active ? 'opacity-50' : ''; ?>">
+                                        <button type="button" onclick="toggleMethodTest('<?php echo $key.'-'.$m; ?>')" class="w-full flex items-center gap-4 px-6 py-4 text-left hover:bg-<?php echo $c; ?>-50/30 transition-colors">
+                                            <span class="w-16 px-2 py-1 rounded text-[10px] font-black text-center uppercase border border-<?php echo $c; ?>-200 bg-<?php echo $c; ?>-100 text-<?php echo $c; ?>-700"><?php echo $m; ?></span>
+                                            <span class="text-xs font-bold text-on-surface truncate"><?php echo $m_data['desc']; ?></span>
+                                            <span class="material-symbols-outlined text-outline text-lg ml-auto group-hover/method:translate-x-1 transition-transform">chevron_right</span>
+                                        </button>
+                                        
+                                        <div id="test-panel-<?php echo $key.'-'.$m; ?>" class="hidden px-8 py-6 bg-<?php echo $c; ?>-50/20 border-t border-<?php echo $c; ?>-100 animate-in slide-in-from-top-2 duration-200">
+                                            <div class="flex flex-col lg:flex-row gap-8">
+                                                <div class="flex-1 space-y-5">
+                                                    <?php if(isset($m_data['need_id'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Resource ID</label>
+                                                        <input type="number" id="test-id-<?php echo $key.'-'.$m; ?>" class="w-full bg-white border border-outline-variant/30 rounded-xl px-4 py-2.5 text-xs outline-none focus:ring-2 focus:ring-<?php echo $c; ?>-500/20" placeholder="Contoh: 1">
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <?php if(isset($m_data['params'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Query Parameters</label>
+                                                        <div class="grid grid-cols-2 gap-3">
+                                                            <?php foreach($m_data['params'] as $p_name => $p_val): ?>
+                                                            <div class="space-y-1">
+                                                                <span class="text-[9px] text-outline font-mono"><?php echo $p_name; ?></span>
+                                                                <input type="text" id="test-param-<?php echo $key.'-'.$m; ?>-<?php echo $p_name; ?>" value="<?php echo $p_val; ?>" class="w-full bg-white border border-outline-variant/30 rounded-lg px-3 py-2 text-[10px] outline-none">
+                                                            </div>
+                                                            <?php endforeach; ?>
+                                                        </div>
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <?php if(isset($m_data['body'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Request Body (JSON)</label>
+                                                        <textarea id="test-body-<?php echo $key.'-'.$m; ?>" rows="5" class="w-full bg-slate-900 text-cyan-400 font-mono text-[10px] rounded-xl p-4 border-none outline-none focus:ring-2 focus:ring-<?php echo $c; ?>-500/30"><?php echo json_encode($m_data['body'], JSON_PRETTY_PRINT); ?></textarea>
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <div class="pt-2">
+                                                        <button type="button" 
+                                                                onclick="executeSwaggerTest('<?php echo $key; ?>', '<?php echo $m; ?>', '<?php echo $ed['path']; ?>')"
+                                                                class="w-full py-3 bg-<?php echo $c; ?>-600 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-<?php echo $c; ?>-600/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                                                            <span class="material-symbols-outlined text-sm">bolt</span> Execute
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-full lg:w-72 space-y-4">
+                                                    <div class="p-4 rounded-2xl bg-white border border-outline-variant/10 shadow-sm transition-all hover:shadow-md">
+                                                        <p class="text-[10px] font-black text-outline uppercase tracking-widest mb-3">Endpoint URL</p>
+                                                        <code class="text-[9px] font-mono text-<?php echo $c; ?>-800 break-all leading-relaxed">
+                                                            <?php echo $ed['path']; ?><?php echo isset($m_data['need_id']) ? '/{id}' : ''; ?>
+                                                        </code>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <?php foreach(['GET','POST','DELETE'] as $m): $checked = in_array($m, $api_methods['categories'] ?? ['GET']); ?>
-                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer hover:opacity-80 transition-opacity">
-                                            <input type="checkbox" name="api_methods_categories[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
-                                            <span class="text-[10px] font-black"><?php echo $m; ?></span>
-                                        </label>
-                                        <?php endforeach; ?>
-                                    </div>
-                                    <button type="button" onclick="testLocalAPI('/categories', 'GET')" class="px-4 py-2 bg-secondary text-on-secondary rounded-xl flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider hover:scale-105 active:scale-95 shadow-md whitespace-nowrap transition-all">
-                                        <span class="material-symbols-outlined text-sm">play_arrow</span> Test
-                                    </button>
+                                    <?php endforeach; ?>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <?php endforeach; ?>
+
+
+                    <?php
+                    $prod_definitions = [
+                        'products' => [
+                            'title' => 'Manajemen Produk',
+                            'desc' => 'Manajemen katalog produk — daftar, tambah, ubah, dan hapus.',
+                            'icon' => 'inventory_2',
+                            'color' => 'blue',
+                            'path' => '/products',
+                            'methods' => [
+                                'GET' => [
+                                    'desc' => 'Mengambil daftar produk terdaftar (mendukung paginasi).',
+                                    'params' => ['page' => '1', 'per_page' => '10']
+                                ],
+                                'POST' => [
+                                    'desc' => 'Menambahkan produk baru ke katalog.',
+                                    'body' => [
+                                        'name' => 'Drone Aether X1',
+                                        'sku' => 'DR-9923',
+                                        'category' => 'Electronics',
+                                        'price' => 2500000,
+                                        'status' => 'Active'
+                                    ]
+                                ],
+                                'PUT' => [
+                                    'desc' => 'Memperbarui data produk berdasarkan ID.',
+                                    'need_id' => true,
+                                    'body' => ['price' => 2450000, 'status' => 'In Review']
+                                ],
+                                'DELETE' => [
+                                    'desc' => 'Menghapus produk selamanya dari database.',
+                                    'need_id' => true
+                                ]
+                            ]
+                        ],
+                        'categories' => [
+                            'title' => 'Manajemen Kategori',
+                            'desc' => 'Manajemen master data kategori produk.',
+                            'icon' => 'category',
+                            'color' => 'violet',
+                            'path' => '/categories',
+                            'methods' => [
+                                'GET' => [
+                                    'desc' => 'Mengambil seluruh kategori yang tersedia.',
+                                    'params' => ['page' => '1', 'per_page' => '50']
+                                ],
+                                'POST' => [
+                                    'desc' => 'Menambahkan kategori baru.',
+                                    'body' => ['name' => 'Smartphone']
+                                ],
+                                'DELETE' => [
+                                    'desc' => 'Menghapus kategori berdasarkan ID.',
+                                    'need_id' => true
+                                ]
+                            ]
+                        ],
+                        'image' => [
+                            'title' => 'Gambar Produk',
+                            'desc' => 'Mengambil data gambar (Base64) produk berdasarkan ID. Endpoint ini selalu GET-only.',
+                            'icon' => 'image',
+                            'color' => 'orange',
+                            'path' => '/image',
+                            'methods' => [
+                                'GET' => [
+                                    'desc' => 'Mengambil data Base64 gambar produk (gunakan product ID).',
+                                    'need_id' => true
+                                ]
+                            ]
+                        ]
+                    ];
+                    ?>
+
+                    <?php foreach($prod_definitions as $key => $ed): ?>
+                    <div class="mt-8">
+                        <div class="flex items-center gap-3 mb-4 px-1">
+                            <div class="w-8 h-8 rounded-xl bg-<?php echo $ed['color']; ?>-500/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-<?php echo $ed['color']; ?>-600 text-lg"><?php echo $ed['icon']; ?></span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-black text-on-surface uppercase tracking-widest"><?php echo $ed['title']; ?></h4>
+                                <p class="text-[10px] text-outline font-medium"><?php echo $ed['desc']; ?></p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 overflow-hidden shadow-sm">
+                                <div class="px-6 py-4 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-low/20">
+                                    <code class="text-sm font-mono font-black text-on-surface"><?php echo $ed['path']; ?></code>
+                                    <div class="flex items-center gap-2">
+                                        <?php foreach(['GET','POST','PUT','DELETE'] as $m): 
+                                            if(!isset($ed['methods'][$m])) continue;
+                                            $checked = in_array($m, $api_methods[$key] ?? ['GET']);
+                                        ?>
+                                        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border <?php echo $method_colors[$m]; ?> cursor-pointer shadow-sm">
+                                            <input type="checkbox" name="api_methods_<?php echo $key; ?>[]" value="<?php echo $m; ?>" <?php echo $checked ? 'checked' : ''; ?> class="rounded w-3.5 h-3.5">
+                                            <span class="text-[10px] font-black"><?php echo $m; ?></span>
+                                        </label>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+
+                                <div class="divide-y divide-outline-variant/5">
+                                    <?php foreach($ed['methods'] as $m => $m_data): 
+                                        $c = $swag_colors[$m];
+                                        $active = in_array($m, $api_methods[$key] ?? ['GET']);
+                                    ?>
+                                    <div class="method-block transition-all <?php echo !$active ? 'opacity-50' : ''; ?>">
+                                        <button type="button" onclick="toggleMethodTest('<?php echo $key.'-'.$m; ?>')" class="w-full flex items-center gap-4 px-6 py-4 text-left hover:bg-<?php echo $c; ?>-50/30 transition-colors">
+                                            <span class="w-16 px-2 py-1 rounded text-[10px] font-black text-center uppercase border border-<?php echo $c; ?>-200 bg-<?php echo $c; ?>-100 text-<?php echo $c; ?>-700"><?php echo $m; ?></span>
+                                            <span class="text-xs font-bold text-on-surface truncate"><?php echo $m_data['desc']; ?></span>
+                                            <span class="material-symbols-outlined text-outline text-lg ml-auto transition-transform">chevron_right</span>
+                                        </button>
+                                        
+                                        <div id="test-panel-<?php echo $key.'-'.$m; ?>" class="hidden px-8 py-6 bg-<?php echo $c; ?>-50/20 border-t border-<?php echo $c; ?>-100 animate-in slide-in-from-top-2 duration-200">
+                                            <div class="flex flex-col lg:flex-row gap-8">
+                                                <div class="flex-1 space-y-5">
+                                                    <?php if(isset($m_data['need_id'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Resource ID</label>
+                                                        <input type="number" id="test-id-<?php echo $key.'-'.$m; ?>" class="w-full bg-white border border-outline-variant/30 rounded-xl px-4 py-2.5 text-xs outline-none focus:ring-2 focus:ring-<?php echo $c; ?>-500/20" placeholder="Contoh: 1">
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <?php if(isset($m_data['params'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Query Parameters</label>
+                                                        <div class="grid grid-cols-2 gap-3">
+                                                            <?php foreach($m_data['params'] as $p_name => $p_val): ?>
+                                                            <div class="space-y-1">
+                                                                <span class="text-[9px] text-outline font-mono"><?php echo $p_name; ?></span>
+                                                                <input type="text" id="test-param-<?php echo $key.'-'.$m; ?>-<?php echo $p_name; ?>" value="<?php echo $p_val; ?>" class="w-full bg-white border border-outline-variant/30 rounded-lg px-3 py-2 text-[10px] outline-none">
+                                                            </div>
+                                                            <?php endforeach; ?>
+                                                        </div>
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <?php if(isset($m_data['body'])): ?>
+                                                    <div class="space-y-2">
+                                                        <label class="block text-[10px] font-black text-outline uppercase tracking-widest">Request Body (JSON)</label>
+                                                        <textarea id="test-body-<?php echo $key.'-'.$m; ?>" rows="5" class="w-full bg-slate-900 text-cyan-400 font-mono text-[10px] rounded-xl p-4 border-none outline-none focus:ring-2 focus:ring-<?php echo $c; ?>-500/30"><?php echo json_encode($m_data['body'], JSON_PRETTY_PRINT); ?></textarea>
+                                                    </div>
+                                                    <?php endif; ?>
+
+                                                    <div class="pt-2">
+                                                        <button type="button" 
+                                                                onclick="executeSwaggerTest('<?php echo $key; ?>', '<?php echo $m; ?>', '<?php echo $ed['path']; ?>')"
+                                                                class="w-full py-3 bg-<?php echo $c; ?>-600 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-<?php echo $c; ?>-600/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                                                            <span class="material-symbols-outlined text-sm">bolt</span> Execute
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-full lg:w-72 space-y-4">
+                                                    <div class="p-4 rounded-2xl bg-white border border-outline-variant/10 shadow-sm transition-all hover:shadow-md">
+                                                        <p class="text-[10px] font-black text-outline uppercase tracking-widest mb-3">Endpoint URL</p>
+                                                        <code class="text-[9px] font-mono text-<?php echo $c; ?>-800 break-all leading-relaxed">
+                                                            <?php echo $ed['path']; ?><?php echo isset($m_data['need_id']) ? '/{id}' : ''; ?>
+                                                        </code>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+
                 </form>
 
                 <!-- Response Format Doc -->
@@ -499,139 +700,6 @@
         </div>
     </div>
 
-
-                        'icon'    => 'view_quilt',
-                        'color'   => 'emerald'
-                    ],
-                    [
-                        'method'  => 'GET',
-                        'path'    => '/products',
-                        'name'    => 'Daftar Produk',
-                        'desc'    => 'Mengambil seluruh produk beserta SKU, kategori, harga, dan status.',
-                        'icon'    => 'inventory_2',
-                        'color'   => 'blue'
-                    ],
-                    [
-                        'method'  => 'GET',
-                        'path'    => '/categories',
-                        'name'    => 'Daftar Kategori',
-                        'desc'    => 'Mengambil seluruh kategori produk yang terdaftar di master data.',
-                        'icon'    => 'category',
-                        'color'   => 'violet'
-                    ],
-                    [
-                        'method'  => 'GET',
-                        'path'    => '/config',
-                        'name'    => 'Konfigurasi Aplikasi',
-                        'desc'    => 'Mengambil pengaturan visibilitas menu dan custom content.',
-                        'icon'    => 'settings',
-                        'color'   => 'amber'
-                    ]
-                ];
-                ?>
-
-                <div class="space-y-4">
-                    <?php foreach($api_endpoints as $ep): ?>
-                    <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all group">
-                        <div class="p-6 flex flex-col md:flex-row items-start md:items-center gap-5">
-                            <div class="w-12 h-12 rounded-2xl bg-<?php echo $ep['color']; ?>-50 flex items-center justify-center text-<?php echo $ep['color']; ?>-600 group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined"><?php echo $ep['icon']; ?></span>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-3 mb-1">
-                                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-black"><?php echo $ep['method']; ?></span>
-                                    <code class="text-sm font-mono font-bold text-on-surface"><?php echo $ep['path']; ?></code>
-                                </div>
-                                <p class="text-xs text-outline font-medium"><?php echo $ep['desc']; ?></p>
-                            </div>
-                            <button onclick="testLocalAPI('<?php echo $ep['path']; ?>')" class="px-5 py-3 bg-secondary text-on-secondary rounded-2xl flex items-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-lg shadow-secondary/10 whitespace-nowrap">
-                                <span class="material-symbols-outlined text-sm">play_arrow</span>
-                                Test
-                            </button>
-                        </div>
-                        <!-- Collapsible URL -->
-                        <div class="px-6 pb-5">
-                            <div class="flex items-center gap-2 bg-surface-container-low rounded-xl px-4 py-2.5">
-                                <span class="material-symbols-outlined text-outline text-sm">language</span>
-                                <code class="text-[11px] font-mono text-outline flex-1 truncate"><?php echo base_url('api/org/'.$org['id'].$ep['path']); ?></code>
-                                <button onclick="navigator.clipboard.writeText('<?php echo base_url('api/org/'.$org['id'].$ep['path']); ?>'); this.innerHTML='<span class=\'material-symbols-outlined text-sm\'>check</span>'; setTimeout(() => this.innerHTML='<span class=\'material-symbols-outlined text-sm\'>content_copy</span>', 1500)" class="text-outline hover:text-primary transition-colors">
-                                    <span class="material-symbols-outlined text-sm">content_copy</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-
-                <!-- Response Format Info -->
-                <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 p-6 shadow-sm">
-                    <h4 class="text-sm font-black text-on-surface mb-4">Format Response Standar</h4>
-                    <pre class="bg-slate-900 text-cyan-400 rounded-2xl p-6 text-xs font-mono overflow-x-auto leading-relaxed">{
-    "status": true,
-    "code": 200,
-    "message": "OK",
-    "data": {
-        "org_id": <?php echo $org['id']; ?>,
-        "org_name": "<?php echo $org['shop_name']; ?>",
-        ... <span class="text-slate-500">// data spesifik per endpoint</span>
-    }
-}</pre>
-                </div>
-            </div>
-
-            <!-- Right Side: Live Console -->
-            <div class="lg:col-span-2">
-                <div class="sticky top-8 space-y-4">
-                    <h3 class="text-lg font-black text-on-surface flex items-center gap-2 px-2">
-                        <span class="material-symbols-outlined text-status-active">terminal</span>
-                        Live Console
-                    </h3>
-                    <div id="apiConsole" class="bg-slate-900 rounded-[2rem] border border-slate-800 p-6 min-h-[500px] flex flex-col relative overflow-hidden shadow-2xl">
-                        <!-- Console Header Glow -->
-                        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-                        
-                        <!-- Request info bar -->
-                        <div id="consoleRequestInfo" class="hidden mb-4 pb-3 border-b border-white/5">
-                            <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Request</p>
-                            <code id="consoleRequestUrl" class="text-[11px] text-amber-400 font-mono break-all"></code>
-                        </div>
-
-                        <div id="consolePlaceholder" class="flex-1 flex flex-col items-center justify-center text-center opacity-40">
-                            <span class="material-symbols-outlined text-4xl text-slate-400 mb-4 animate-pulse">sensors</span>
-                            <p class="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-black">Klik "Test" untuk mencoba</p>
-                            <p class="text-[9px] text-slate-600 mt-2">Response API akan ditampilkan di sini</p>
-                        </div>
-
-                        <div id="consoleLoading" class="hidden flex-1 flex flex-col items-center justify-center">
-                            <div class="w-8 h-8 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
-                            <p class="text-[10px] text-cyan-500 uppercase tracking-[0.2em] font-black mt-4">Mengeksekusi Request</p>
-                        </div>
-
-                        <div id="consoleOutput" class="hidden flex-1 flex flex-col h-full font-mono text-[11px]">
-                            <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
-                                <span id="respStatus" class="px-2 py-0.5 rounded bg-green-500/10 text-green-500 font-bold">200 OK</span>
-                                <span class="text-white/20 text-[9px]">TIME: <span id="respTime">--</span>ms</span>
-                            </div>
-                            <div class="flex-1 overflow-auto custom-scrollbar">
-                                <pre id="respBody" class="text-cyan-400/90 whitespace-pre-wrap break-all leading-relaxed"></pre>
-                            </div>
-                        </div>
-
-                        <!-- Console UI Footer -->
-                        <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between">
-                            <div class="flex gap-1.5">
-                                <div class="w-2 h-2 rounded-full bg-red-500/50"></div>
-                                <div class="w-2 h-2 rounded-full bg-amber-500/50"></div>
-                                <div class="w-2 h-2 rounded-full bg-green-500/50"></div>
-                            </div>
-                            <button onclick="clearConsole()" class="text-[10px] text-slate-500 font-bold uppercase hover:text-white transition-colors">Bersihkan</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- TAB 3: APP SETTINGS (Global) -->
     <div id="content-settings" class="tab-content hidden animate-in fade-in slide-in-from-bottom-2 duration-500">
         <form action="<?php echo base_url('products/save_app_config/'.$org['id']); ?>" method="POST" class="space-y-8">
@@ -683,6 +751,59 @@
                 </div>
             </div>
 
+            <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-green-500/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-green-600">travel_explore</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-on-surface">Konfigurasi SEO Aplikasi</h3>
+                        <p class="text-[10px] text-outline font-medium">Metadata SEO ini diekspor via endpoint <code class="bg-surface-container-low px-1.5 py-0.5 rounded font-mono">/config</code> untuk digunakan oleh aplikasi Anda.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <label class="block text-xs font-black text-outline uppercase tracking-[0.2em] px-1">Page Title (SEO)</label>
+                        <input type="text" name="seo_title" value="<?php echo htmlspecialchars(@$org['config']['seo_title']); ?>" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Toko Saya — Belanja Mudah & Murah">
+                        <p class="text-[9px] text-outline px-1">Ideal 50-60 karakter. Ditampilkan di tab browser dan hasil Google.</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-black text-outline uppercase tracking-[0.2em] px-1">Meta Keywords</label>
+                        <input type="text" name="seo_keywords" value="<?php echo htmlspecialchars(@$org['config']['seo_keywords']); ?>" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="drone, elektronik, gadget murah">
+                        <p class="text-[9px] text-outline px-1">Pisahkan dengan koma.</p>
+                    </div>
+
+                    <div class="space-y-3 md:col-span-2">
+                        <label class="block text-xs font-black text-outline uppercase tracking-[0.2em] px-1">Meta Description</label>
+                        <textarea name="seo_description" rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline/50" placeholder="Deskripsi singkat tentang toko atau aplikasi Anda (160 karakter)..."><?php echo htmlspecialchars(@$org['config']['seo_description']); ?></textarea>
+                        <p class="text-[9px] text-outline px-1">Ideal 120-160 karakter. Muncul sebagai preview di hasil pencarian Google.</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-black text-outline uppercase tracking-[0.2em] px-1">OG Image URL (Social Share)</label>
+                        <input type="url" name="seo_og_image" value="<?php echo htmlspecialchars(@$org['config']['seo_og_image']); ?>" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="https://example.com/image.jpg">
+                        <p class="text-[9px] text-outline px-1">Gambar preview saat link dibagikan di WhatsApp, Twitter, dll. (Ukuran: 1200x630px).</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-black text-outline uppercase tracking-[0.2em] px-1">Robots Meta Tag</label>
+                        <select name="seo_robots" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none cursor-pointer">
+                            <option value="index, follow" <?php echo (@$org['config']['seo_robots'] ?? 'index, follow') == 'index, follow' ? 'selected' : ''; ?>>index, follow (Direkomendasikan)</option>
+                            <option value="noindex, follow" <?php echo @$org['config']['seo_robots'] == 'noindex, follow' ? 'selected' : ''; ?>>noindex, follow</option>
+                            <option value="index, nofollow" <?php echo @$org['config']['seo_robots'] == 'index, nofollow' ? 'selected' : ''; ?>>index, nofollow</option>
+                            <option value="noindex, nofollow" <?php echo @$org['config']['seo_robots'] == 'noindex, nofollow' ? 'selected' : ''; ?>>noindex, nofollow (Sembunyikan dari Google)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-green-500/5 border border-green-500/20 rounded-2xl">
+                    <p class="text-[10px] font-black text-green-700 uppercase tracking-widest mb-2">Cara Pakai di Aplikasi Anda</p>
+                    <p class="text-[10px] text-outline leading-relaxed">Panggil endpoint <code class="bg-surface-container-low px-1.5 py-0.5 rounded font-mono"><?php echo base_url('api/org/'.$org['id'].'/config'); ?></code>, lalu baca field <code class="font-mono bg-surface-container-low px-1.5 py-0.5 rounded">seo</code> dari response untuk mengisi meta tag di halaman HTML Anda secara dinamis.</p>
+                </div>
+            </div>
+
             <div class="flex justify-end">
                 <button type="submit" class="px-8 py-4 bg-primary text-on-primary font-black rounded-2xl shadow-xl shadow-primary/20 hover:bg-primary-dim transition-all text-xs uppercase tracking-widest">
                     Simpan Seluruh Pengaturan
@@ -704,10 +825,27 @@
         <form id="productForm" action="<?php echo base_url('products/store_product'); ?>" method="POST" class="p-10 space-y-6">
             <input type="hidden" name="org_id" value="<?php echo $org['id']; ?>">
             <input type="hidden" name="product_id" id="form_product_id">
+            <div class="space-y-6">
+                <div class="flex items-center gap-6">
+                    <div id="image_preview_container" class="w-24 h-24 rounded-[1.5rem] bg-surface-container-low border border-outline-variant/30 flex items-center justify-center overflow-hidden shrink-0">
+                        <span id="preview_placeholder" class="material-symbols-outlined text-outline/30 text-3xl">image</span>
+                        <img id="modal_image_preview" src="" class="hidden w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 space-y-3">
+                        <label class="block text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] px-1">Gambar Produk</label>
+                        <div class="flex items-center gap-2 bg-surface-container-low border border-outline-variant/30 rounded-2xl p-1 pr-3 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                            <input type="file" id="image_picker" accept="image/*" class="flex-1 bg-transparent px-4 py-3 text-xs outline-none file:hidden cursor-pointer" onchange="handleImageSelection(this)">
+                            <button type="button" onclick="document.getElementById('image_picker').click()" class="px-4 py-2 bg-primary/10 text-primary text-[10px] font-black rounded-xl uppercase tracking-widest hover:bg-primary/20 transition-all">Pilih File</button>
+                        </div>
+                        <p class="text-[9px] text-outline px-1 italic">Format: JPG, PNG, WEBP. Maks 2MB.</p>
+                        <input type="hidden" name="image" id="form_image">
+                    </div>
+                </div>
 
-            <div class="space-y-3">
-                <label class="block text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] px-1">Nama Produk</label>
-                <input type="text" name="name" id="form_name" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Contoh: Drone Aether X1" required>
+                <div class="space-y-3">
+                    <label class="block text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] px-1">Nama Produk</label>
+                    <input type="text" name="name" id="form_name" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Contoh: Drone Aether X1" required>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -773,6 +911,108 @@ function switchTab(tab) {
     window.location.hash = tab;
 }
 
+function toggleMethodTest(id) {
+    const el = document.getElementById('test-panel-' + id);
+    const isHidden = el.classList.contains('hidden');
+    
+    // Close other panels in same block? Maybe not, Swagger allows multiple.
+    if (isHidden) {
+        el.classList.remove('hidden');
+    } else {
+        el.classList.add('hidden');
+    }
+}
+
+function executeSwaggerTest(key, method, path) {
+    const slugInput = document.getElementById('apiSlugInput');
+    let baseUrl = '<?php echo base_url('api/org/'.$org['id']); ?>';
+    
+    if (slugInput.value) {
+        const cleanSlug = slugInput.value.toLowerCase().replace(/[^a-z0-9\-]/g, '');
+        baseUrl = '<?php echo base_url('api/'); ?>' + cleanSlug;
+    }
+    
+    let fullUrl = baseUrl + path;
+    
+    // Handle Path ID
+    const idInput = document.getElementById('test-id-' + key + '-' + method);
+    if (idInput && idInput.value) {
+        fullUrl += '/' + idInput.value;
+    }
+
+    // Handle Query Params
+    const queryParts = [];
+    const params = ['page', 'per_page'];
+    params.forEach(p => {
+        const pInput = document.getElementById('test-param-' + key + '-' + method + '-' + p);
+        if (pInput && pInput.value) {
+            queryParts.push(p + '=' + encodeURIComponent(pInput.value));
+        }
+    });
+    if (queryParts.length > 0) {
+        fullUrl += '?' + queryParts.join('&');
+    }
+
+    // Handle Body
+    const bodyInput = document.getElementById('test-body-' + key + '-' + method);
+    let bodyData = null;
+    if (bodyInput && bodyInput.value) {
+        try {
+            bodyData = bodyInput.value;
+            JSON.parse(bodyData); // Validate
+        } catch(e) {
+            alert('Format JSON tidak valid!');
+            return;
+        }
+    }
+
+    // UI Feedback
+    const placeholder = document.getElementById('consolePlaceholder');
+    const loader = document.getElementById('consoleLoading');
+    const output = document.getElementById('consoleOutput');
+    const statusDisp = document.getElementById('respStatus');
+    const timeDisp = document.getElementById('respTime');
+    const bodyDisp = document.getElementById('respBody');
+    const reqInfo = document.getElementById('consoleRequestInfo');
+    const reqUrl = document.getElementById('consoleRequestUrl');
+
+    reqInfo.classList.remove('hidden');
+    reqUrl.textContent = method + ' ' + fullUrl;
+    placeholder.classList.add('hidden');
+    output.classList.add('hidden');
+    loader.classList.remove('hidden');
+
+    const startTime = performance.now();
+
+    const fetchOptions = {
+        method: method,
+        headers: { 'Content-Type': 'application/json' }
+    };
+    if (bodyData) fetchOptions.body = bodyData;
+
+    fetch(fullUrl, fetchOptions)
+    .then(response => {
+        const endTime = performance.now();
+        const status = response.status;
+        return response.json().then(data => {
+            loader.classList.add('hidden');
+            output.classList.remove('hidden');
+            statusDisp.textContent = status + (status === 200 ? ' OK' : (status === 201 ? ' CREATED' : ''));
+            statusDisp.className = 'px-2 py-0.5 rounded font-bold ' + 
+                (status < 300 ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500');
+            timeDisp.textContent = Math.round(endTime - startTime);
+            bodyDisp.textContent = JSON.stringify(data, null, 4);
+        });
+    })
+    .catch(error => {
+        loader.classList.add('hidden');
+        output.classList.remove('hidden');
+        statusDisp.textContent = 'ERROR';
+        statusDisp.className = 'px-2 py-0.5 rounded bg-red-500/10 text-red-500 font-bold';
+        bodyDisp.textContent = 'Error: ' + error.message;
+    });
+}
+
 function switchSubTab(sub) {
     document.querySelectorAll('.subtab-content').forEach(content => content.classList.add('hidden'));
     document.getElementById('subcontent-' + sub).classList.remove('hidden');
@@ -800,7 +1040,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let initialSub = localStorage.getItem('last_subtab_<?php echo $org['id']; ?>') || 'dashboard';
     switchSubTab(initialSub);
+    
+    updateSlugPreview();
 });
+
+function updateSlugPreview() {
+    const slugInput = document.getElementById('apiSlugInput');
+    const preview = document.getElementById('slugPreview');
+    const base = '<?php echo base_url('api/'); ?>';
+    const orgIdBase = '<?php echo base_url('api/org/'.$org['id']); ?>';
+    
+    if (slugInput.value) {
+        const cleanSlug = slugInput.value.toLowerCase().replace(/[^a-z0-9\-]/g, '');
+        preview.textContent = base + cleanSlug;
+    } else {
+        preview.textContent = orgIdBase;
+    }
+}
 
 function generateSKU() {
     const prefix = '<?php echo strtoupper(substr($org['shop_name'], 0, 3)); ?>';
@@ -821,6 +1077,9 @@ function openProductModal(isEdit = false) {
         form.action = '<?php echo base_url('products/store_product'); ?>';
         form.reset();
         document.getElementById('form_product_id').value = '';
+        document.getElementById('form_image').value = '';
+        document.getElementById('modal_image_preview').classList.add('hidden');
+        document.getElementById('preview_placeholder').classList.remove('hidden');
         generateSKU();
     }
     
@@ -843,13 +1102,60 @@ function editProduct(id) {
             document.getElementById('form_category').value = data.category;
             document.getElementById('form_price').value = data.price;
             document.getElementById('form_status').value = data.status;
+            document.getElementById('form_image').value = data.image || '';
+            
+            const previewImg = document.getElementById('modal_image_preview');
+            const placeholder = document.getElementById('preview_placeholder');
+            
+            if (data.image) {
+                previewImg.src = data.image;
+                previewImg.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                previewImg.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+            
             openProductModal(true);
         });
 }
 
-// Test Local API Endpoints (Auto-generated)
-function testLocalAPI(path) {
-    const baseUrl = '<?php echo base_url('api/org/'.$org['id']); ?>';
+function handleImageSelection(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    // Check size (2MB)
+    if (file.size > 2 * 1024 * 1024) {
+        alert('File terlalu besar! Maksimal 2MB.');
+        input.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const base64String = e.target.result;
+        document.getElementById('form_image').value = base64String;
+        
+        // Show preview
+        const previewImg = document.getElementById('modal_image_preview');
+        const placeholder = document.getElementById('preview_placeholder');
+        previewImg.src = base64String;
+        previewImg.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+}
+
+// Optimized API Tester supporting Slug + OrgID + Multi Methods
+function testLocalAPI(path, method = 'GET') {
+    const slugInput = document.getElementById('apiSlugInput');
+    let baseUrl = '<?php echo base_url('api/org/'.$org['id']); ?>';
+    
+    if (slugInput.value) {
+        const cleanSlug = slugInput.value.toLowerCase().replace(/[^a-z0-9\-]/g, '');
+        baseUrl = '<?php echo base_url('api/'); ?>' + cleanSlug;
+    }
+    
     const fullUrl = baseUrl + path;
 
     const placeholder = document.getElementById('consolePlaceholder');
@@ -863,7 +1169,7 @@ function testLocalAPI(path) {
 
     // Show request info
     reqInfo.classList.remove('hidden');
-    reqUrl.textContent = 'GET ' + fullUrl;
+    reqUrl.textContent = method + ' ' + fullUrl;
 
     // Reset console
     placeholder.classList.add('hidden');
@@ -872,7 +1178,10 @@ function testLocalAPI(path) {
 
     const startTime = performance.now();
 
-    fetch(fullUrl)
+    fetch(fullUrl, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' }
+    })
     .then(response => {
         const endTime = performance.now();
         const status = response.status;
@@ -881,7 +1190,7 @@ function testLocalAPI(path) {
             loader.classList.add('hidden');
             output.classList.remove('hidden');
 
-            statusDisp.textContent = status + (status === 200 ? ' OK' : '');
+            statusDisp.textContent = status + (status === 200 ? ' OK' : (status === 201 ? ' CREATED' : ''));
             statusDisp.className = 'px-2 py-0.5 rounded font-bold ' + 
                 (status < 300 ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500');
             
@@ -903,6 +1212,7 @@ function clearConsole() {
     document.getElementById('consolePlaceholder').classList.remove('hidden');
     document.getElementById('consoleOutput').classList.add('hidden');
     document.getElementById('consoleLoading').classList.add('hidden');
+    document.getElementById('consoleRequestInfo').classList.add('hidden');
 }
 
 window.onclick = function(event) {

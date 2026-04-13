@@ -107,7 +107,7 @@ class Api extends CI_Controller {
         }
 
         // Dispatch to correct handler
-        $valid_resources = ['dashboard', 'products', 'categories', 'config'];
+        $valid_resources = ['dashboard', 'products', 'categories', 'config', 'image'];
         if (!in_array($resource, $valid_resources)) {
             $this->_send(null, 404, 'Resource "'.$resource.'" tidak tersedia. Resources: '.implode(', ', $valid_resources));
             return;
@@ -163,7 +163,14 @@ class Api extends CI_Controller {
                 'dashboard' => (bool) ($config['menu_dashboard'] ?? true),
                 'products'  => (bool) ($config['menu_products'] ?? true),
             ],
-            'custom_content' => $config['app_content'] ?? null
+            'custom_content' => $config['app_content'] ?? null,
+            'seo' => [
+                'title'       => $config['seo_title'] ?? '',
+                'description' => $config['seo_description'] ?? '',
+                'keywords'    => $config['seo_keywords'] ?? '',
+                'og_image'    => $config['seo_og_image'] ?? '',
+                'robots'      => $config['seo_robots'] ?? 'index, follow'
+            ]
         ]);
     }
 
@@ -222,7 +229,13 @@ class Api extends CI_Controller {
                     'status_class' => ($input['status'] ?? 'Active') == 'Active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
                 ];
                 $this->Product_model->insert_product($data);
-                $this->_send($this->_clean_product($data), 201, 'Produk berhasil ditambahkan');
+                $new_id = $this->db->insert_id();
+                
+                if (!empty($input['image'])) {
+                    $this->Product_model->save_product_image($new_id, $input['image']);
+                }
+                
+                $this->_send($this->_clean_product(array_merge($data, ['id' => $new_id])), 201, 'Produk berhasil ditambahkan');
                 break;
 
             case 'PUT':
@@ -240,6 +253,11 @@ class Api extends CI_Controller {
                     'price'        => $input['price'] ?? null,
                     'status'       => $input['status'] ?? null,
                 ], function($v) { return $v !== null; });
+
+                if (isset($input['image'])) {
+                    $this->Product_model->save_product_image($id, $input['image']);
+                }
+
                 if (isset($data['status'])) {
                     $data['status_class'] = $data['status'] == 'Active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700';
                 }
@@ -314,9 +332,27 @@ class Api extends CI_Controller {
                     return;
                 }
                 $this->Product_model->delete_category($id);
-                $this->_send(['id' => (int) $id], 200, 'Kategori berhasil dihapus');
-                break;
         }
+    }
+
+    /**
+     * /image/{id} — GET only
+     */
+    public function image($org_id = null, $id = null) {
+        if (!$org_id || !$id) { $this->_send(null, 400, 'org_id dan id produk wajib diisi'); return; }
+        $org = $this->_get_org($org_id);
+        if (!$org) return;
+
+        $img = $this->Product_model->get_product_image($id);
+        if (!$img) {
+            $this->_send(null, 404, 'Gambar tidak ditemukan');
+            return;
+        }
+
+        $this->_send([
+            'product_id' => (int) $id,
+            'image' => $img['image_data']
+        ]);
     }
 
     // =========================================================================
@@ -325,12 +361,13 @@ class Api extends CI_Controller {
 
     private function _clean_product($p) {
         return [
-            'id'       => (int) ($p['id'] ?? 0),
-            'name'     => $p['name'] ?? '',
-            'sku'      => $p['sku'] ?? '',
-            'category' => $p['category'] ?? '',
-            'price'    => (float) ($p['price'] ?? 0),
-            'status'   => $p['status'] ?? ''
+            'id'        => (int) ($p['id'] ?? 0),
+            'name'      => $p['name'] ?? '',
+            'sku'       => $p['sku'] ?? '',
+            'category'  => $p['category'] ?? '',
+            'price'     => (float) ($p['price'] ?? 0),
+            'status'    => $p['status'] ?? '',
+            'has_image' => isset($p['id']) ? ($this->Product_model->get_product_image($p['id']) ? true : false) : false
         ];
     }
 }

@@ -92,6 +92,17 @@ class Products extends CI_Controller {
             return $val !== null;
         }));
 
+        // Handle SEO settings
+        if ($this->input->post('save_global_settings')) {
+            $seo_fields = ['seo_title', 'seo_description', 'seo_keywords', 'seo_og_image', 'seo_robots'];
+            foreach ($seo_fields as $field) {
+                $val = $this->input->post($field);
+                if ($val !== null) {
+                    $final_config[$field] = $val;
+                }
+            }
+        }
+
         // Handle checkboxes explicitly since they don't POST if unchecked
         if ($this->input->post('save_global_settings')) {
             $final_config['menu_dashboard'] = $this->input->post('menu_dashboard') == '1';
@@ -206,6 +217,7 @@ class Products extends CI_Controller {
     // Product methods
     public function store_product() {
         $org_id = $this->input->post('org_id');
+        $image = $this->input->post('image');
         $data = [
             'org_id' => $org_id,
             'name' => $this->input->post('name'),
@@ -216,6 +228,12 @@ class Products extends CI_Controller {
             'status_class' => $this->input->post('status') == 'Active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
         ];
         $this->Product_model->insert_product($data);
+        $id = $this->db->insert_id();
+
+        if (!empty($image)) {
+            $this->Product_model->save_product_image($id, $image);
+        }
+
         $this->session->set_flashdata('success', 'Produk berhasil ditambahkan!');
         redirect('products/details/'.$org_id.'#content');
     }
@@ -223,6 +241,7 @@ class Products extends CI_Controller {
     public function update_product() {
         $id = $this->input->post('product_id');
         $org_id = $this->input->post('org_id');
+        $image = $this->input->post('image');
         $data = [
             'name' => $this->input->post('name'),
             'sku' => $this->input->post('sku'),
@@ -232,6 +251,9 @@ class Products extends CI_Controller {
             'status_class' => $this->input->post('status') == 'Active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
         ];
         $this->Product_model->update_product($id, $data);
+        
+        $this->Product_model->save_product_image($id, $image);
+
         $this->session->set_flashdata('success', 'Produk berhasil diperbarui!');
         redirect('products/details/'.$org_id.'#content');
     }
@@ -244,6 +266,30 @@ class Products extends CI_Controller {
 
     public function ajax_details($id) {
         $product = $this->Product_model->get_product_details($id);
+        $img = $this->Product_model->get_product_image($id);
+        $product['image'] = $img ? $img['image_data'] : null;
         echo json_encode($product);
+    }
+
+    public function image($id) {
+        $img = $this->Product_model->get_product_image($id);
+        if (!$img) {
+            show_404();
+        }
+        
+        // Basic detection of data type from Base64 string
+        $data = $img['image_data'];
+        if (preg_match('/^data:image\/(\w+);base64,/', $data, $type)) {
+            $data = substr($data, strpos($data, ',') + 1);
+            $data = base64_decode($data);
+            $type = strtolower($type[1]);
+        } else {
+            // Fallback
+            $data = base64_decode($data);
+            $type = 'png';
+        }
+
+        header('Content-Type: image/'.$type);
+        echo $data;
     }
 }

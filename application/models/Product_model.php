@@ -87,7 +87,11 @@ class Product_model extends CI_Model {
 
     // Product methods
     public function get_products_by_org($org_id) {
-        return $this->db->get_where('products', ['org_id' => $org_id])->result_array();
+        $this->db->select('p.*, (pi.product_id IS NOT NULL) as has_image');
+        $this->db->from('products p');
+        $this->db->join('product_images pi', 'p.id = pi.product_id', 'left');
+        $this->db->where('p.org_id', $org_id);
+        return $this->db->get()->result_array();
     }
 
     public function get_product_details($id) {
@@ -108,8 +112,34 @@ class Product_model extends CI_Model {
     }
 
     public function delete_product($id) {
+        $this->db->where('product_id', $id);
+        $this->db->delete('product_images'); // Cleanup images too
+        
         $this->db->where('id', $id);
         return $this->db->delete('products');
+    }
+
+    // Product Image methods
+    public function get_product_image($product_id) {
+        return $this->db->get_where('product_images', ['product_id' => $product_id])->row_array();
+    }
+
+    public function save_product_image($product_id, $image_data) {
+        if (empty($image_data)) {
+            $this->db->where('product_id', $product_id);
+            return $this->db->delete('product_images');
+        }
+
+        $exists = $this->db->get_where('product_images', ['product_id' => $product_id])->num_rows() > 0;
+        if ($exists) {
+            $this->db->where('product_id', $product_id);
+            return $this->db->update('product_images', ['image_data' => $image_data]);
+        } else {
+            return $this->db->insert('product_images', [
+                'product_id' => $product_id,
+                'image_data' => $image_data
+            ]);
+        }
     }
 
     // Slug-based org lookup
